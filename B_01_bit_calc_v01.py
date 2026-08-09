@@ -8,10 +8,11 @@ def instructions():
     statement_generator("Instructions", "-")
 
     print('''
-Instructions go here.
-- instruction 1
-- instruction 2  
-- etc
+- Please choose a data type (image/text/integer)
+- This program assumes that images are being represented in 24 bit colour (ie: 24 bits per pixel). 
+- For text, we assume that ascii encoding is being used (8 bits per character).
+- Complete as many calculations as necessary, pressing <enter> at the end of each calculation or any key to quit. 
+- When finished, type xxx to exit
     ''')
 
 
@@ -130,10 +131,10 @@ while True:
     if file_type == 'i':
 
         want_image = input("Press <enter> for an integer or any key for an image. ")
-        if want_image == "i":
-            file_type = "integer"
-        else:
+        if want_image == "":
             file_type = "image"
+        else:
+            file_type = "integer"
 
     if file_type == "image":
         image_ans = image_calc()
